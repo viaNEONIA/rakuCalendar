@@ -3,7 +3,7 @@ export interface MemoLinkPart {
   href?: string;
 }
 
-const memoLinkPattern = /(?:https?:\/\/|www\.)[^\s<>"']+|mailto:[^\s<>"']+|tel:\+?[\d\s().-]{6,}\d|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|(?:\+81[\s-]?\d{1,4}[\s-]?\d{2,4}[\s-]?\d{3,4}|0\d{1,4}[\s-]\d{2,4}[\s-]\d{3,4})/gi;
+const memoLinkPattern = /(?:https?:\/\/|www\.)[^\s<>"'、。！？；：）】」』〉》]+|mailto:[^\s<>"']+|tel:\+?[\d\s().-]{6,}\d|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|(?:\+81[\s-]?\d{1,4}[\s-]?\d{2,4}[\s-]?\d{3,4}|0\d{1,4}[\s-]\d{2,4}[\s-]\d{3,4})/gi;
 
 function trimTrailingPunctuation(value: string): [string, string] {
   let end = value.length;
