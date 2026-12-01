@@ -284,6 +284,17 @@ describe("calendar viewing and editing modes", () => {
     expect(container.textContent).toContain("追加 1件");
   });
 
+  it("displays memo URLs as links in the viewing-mode event details", async () => {
+    storageState.events = storageState.events.map((event) => event.id === "mode-test-event"
+      ? { ...event, memo: "公式サイト https://example.com/ticket。連絡 user@example.com" }
+      : event);
+    await act(async () => { root?.unmount(); root = createRoot(container); root.render(<App />); });
+    await click(container.querySelector(".event-card"));
+    const links = Array.from(container.querySelectorAll<HTMLAnchorElement>(".event-detail-memo a"));
+    expect(links.map((link) => link.href)).toEqual(["https://example.com/ticket", "mailto:user@example.com"]);
+    expect(container.querySelector(".event-detail-memo")?.textContent).toContain("公式サイト https://example.com/ticket。連絡 user@example.com");
+  });
+
   it("toggles pin state from the event details and persists it", async () => {
     await click(container.querySelector(".event-card"));
     const pinButton = Array.from(container.querySelectorAll(".event-details button")).find((button) => button.textContent?.includes("ピン留め"));
